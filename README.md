@@ -11,7 +11,12 @@ RoadDetection-D&M detects visible road damage in uploaded images and displays sa
 
 ## Demo
 
-![Frontend walkthrough showing two road-image uploads, detection boxes, report downloads, history, map filters, and the overview dashboard](docs/demo.gif)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/demo.gif">
+  <img src="docs/demo-preview.jpg" alt="RoadDetection-D&amp;M analysis with two detected cracks, confidence scores, and report downloads.">
+</picture>
+
+[Open or download the 45-second demo GIF](docs/demo.gif?raw=true).
 
 The walkthrough uses real predictions from the released model on two selected RDD2022 validation photos. It shows image upload, GPS entry and map picking, bounding-box toggling, JSON and annotated-image downloads, report history, damage-category filtering, and dashboard totals. The pins use illustrative coordinates. Basemap imagery is from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
