@@ -9,6 +9,14 @@ RoadDetection-D&M detects visible road damage in uploaded images and displays sa
 | D20 | Alligator crack |
 | D40 | Pothole |
 
+## Demo
+
+![Frontend walkthrough showing two road-image uploads, detection boxes, report downloads, history, map filters, and the overview dashboard](docs/demo.gif)
+
+The walkthrough uses real predictions from the released model on two selected RDD2022 validation photos. It shows image upload, GPS entry and map picking, bounding-box toggling, JSON and annotated-image downloads, report history, damage-category filtering, and dashboard totals. The pins use illustrative coordinates. Basemap imagery is from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+Demo photos `China_MotorBike_000918.jpg` and `Japan_003800.jpg` are by Deeksha Arya and collaborators. The recording displays them with detection overlays. The road-image excerpts and their overlays are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [RDD2022 v1 source](https://doi.org/10.6084/m9.figshare.21431547.v1).
+
 ## Dataset and evaluation
 
 The source is [RDD2022 v1](https://doi.org/10.6084/m9.figshare.21431547.v1) by Deeksha Arya and collaborators. The [data article](https://doi.org/10.1002/gdj3.260) describes the six-country collection. The [dataset maintainers](https://github.com/sekilab/RoadDamageDetector) list CC BY-SA 4.0 for the original images. Raw images and annotations are downloaded from the official release and stored outside Git. The separate challenge test images have no published labels and are excluded by the download script.
@@ -81,6 +89,6 @@ See the [architecture and API reference](docs/architecture.md) for data flow, st
 
 ## Release files and licenses
 
-The local handoff includes the demo at `artifacts/demo/road-detection-demo.mp4`, its walkthrough and verification reports in `artifacts/demo`, and the held-out metrics and CPU benchmark JSON in `artifacts/release`. The demo uses illustrative GPS and was recorded with basemap tiles disabled.
+The local handoff includes the demo at `artifacts/demo/road-detection-demo.mp4`, its walkthrough and verification reports in `artifacts/demo`, and the held-out metrics and CPU benchmark JSON in `artifacts/release`. The local MP4 uses illustrative GPS and was recorded with basemap tiles disabled.
 
 The project code and trained model are provided under the [GNU Affero General Public License v3.0](LICENSE). Example road frames in the notebooks and demo use images by Deeksha Arya and collaborators, with overlays added for annotation or model review. The dataset maintainers list [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for the images. [RDD2022 v1](https://doi.org/10.6084/m9.figshare.21431547.v1) · [Dataset maintainers](https://github.com/sekilab/RoadDamageDetector) · [Ultralytics licensing](https://www.ultralytics.com/license).
