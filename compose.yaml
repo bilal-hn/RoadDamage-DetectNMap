@@ -1,0 +1,19 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: road_detection
+      POSTGRES_USER: road_detection
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-road_detection_dev}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - road-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U road_detection -d road_detection"]
+      interval: 3s
+      timeout: 4s
+      retries: 15
+
+volumes:
+  road-data:

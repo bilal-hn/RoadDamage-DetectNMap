@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+data/
+runs/
+artifacts/
+*.pt
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+storage/

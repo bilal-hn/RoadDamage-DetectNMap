@@ -1,0 +1,4 @@
+Pillow==12.2.0
+nbconvert==7.16.6
+ipykernel==7.2.0
+pytest==9.0.2
