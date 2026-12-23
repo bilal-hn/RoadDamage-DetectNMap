@@ -1,0 +1,44 @@
+{
+  "model_version": "road-damage-13b428418d5b",
+  "weights": "best.pt",
+  "weights_sha256": "13b428418d5bf3836bdede4bb53018233323cf68b0d875ff8c67cdcfa9da87f6",
+  "class_codes": [
+    "D00",
+    "D10",
+    "D20",
+    "D40"
+  ],
+  "confidence": 0.1961961961961962,
+  "image_size": 640,
+  "nms_iou": 0.7,
+  "max_detections": 300,
+  "matching_iou": 0.5,
+  "threshold_selection": "maximize mean per-class F1 curve over labeled validation at IoU 0.50",
+  "validation": {
+    "map50": 0.5025076574322552,
+    "map50_95": 0.24249851074921697,
+    "classes": {
+      "D00": {
+        "ap50": 0.4967555279454206,
+        "ap50_95": 0.2591533302232118
+      },
+      "D10": {
+        "ap50": 0.4735657397879313,
+        "ap50_95": 0.21615260521328486
+      },
+      "D20": {
+        "ap50": 0.6385322531919237,
+        "ap50_95": 0.3269377593074605
+      },
+      "D40": {
+        "ap50": 0.40117710880374524,
+        "ap50_95": 0.16775034825291074
+      }
+    }
+  },
+  "pretrained_model": "yolo11n.pt",
+  "training_fraction": 1.0,
+  "ultralytics": "8.4.240",
+  "data_sha256": "10c812a417c41a252712758b624e51b83e668d37b2ac38866a8da6bf3f60241d",
+  "manifest_sha256": "53fcc3062a39c2e6140a0e5aeaaf3c69bdfa05dac31ef28e8669194a729ec300"
+}

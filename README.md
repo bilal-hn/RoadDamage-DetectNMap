@@ -42,7 +42,13 @@ Back up the run directory and the prepared split together while training. Keep `
 
 ## Local app
 
-Use Python 3.12 and PostgreSQL. The local handoff includes `artifacts/release/road-damage-13b428418d5b.tar.gz` and its SHA-256 sidecar. To set up a fresh copy, place both files under `artifacts/release` and run these commands from the project root. The archive installs `model.json` and `best.pt` together under `artifacts/yolo11n`.
+Use Python 3.12 and PostgreSQL. A GitHub checkout includes the released `model.json` and `best.pt` under `artifacts/yolo11n`. Verify them from the project root.
+
+```sh
+sha256sum -c artifacts/release/model.sha256
+```
+
+The same model is available as a standalone archive from the [GitHub release](https://github.com/bilal-hn/RoadDetection-DandM/releases/tag/road-damage-13b428418d5b). For an archive-based install, place the archive and its SHA-256 sidecar under `artifacts/release` before running the following commands.
 
 ```sh
 (cd artifacts/release && sha256sum -c road-damage-13b428418d5b.tar.gz.sha256)
