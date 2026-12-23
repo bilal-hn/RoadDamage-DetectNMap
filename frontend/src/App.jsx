@@ -289,7 +289,6 @@ export default function App() {
           {route.page === 'map' && <MapPage />}
           {route.page === 'report' && <ReportPage key={route.id} id={route.id} />}
         </div>
-        <footer className="app-footer">Detection results support professional road inspections.</footer>
       </main>
     </div>
   )

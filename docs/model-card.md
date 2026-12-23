@@ -1,8 +1,8 @@
 # RoadDetection-D&M model card
 
-## Intended use
+## Detection classes
 
-RoadDetection-D&M detects visible longitudinal cracks (D00), transverse cracks (D10), alligator cracks (D20), and potholes (D40) in road images. It supports inspection review and record keeping. Detection scores express the model's confidence in individual boxes. Road condition, defect severity, and repair priority require inspection judgment.
+RoadDetection-D&M detects visible longitudinal cracks (D00), transverse cracks (D10), alligator cracks (D20), and potholes (D40) in road images.
 
 ## Model and data
 
@@ -18,9 +18,7 @@ The [RDD2022 v1 release](https://doi.org/10.6084/m9.figshare.21431547.v1) provid
 
 Seed 42, source image hashes, approximate capture sequences and visual matches informed grouping. Six countries and all four classes are present in each split. The Chinese held-out examples all come from the drone collection, and the image IDs only approximate capture groups. Empty annotations define negatives in this experiment. The official image-only challenge split is outside this evaluation.
 
-## Limitations
-
-Shadows, seams, markings, repair patches and changes in road surface or lighting can cause false positives. Fine or occluded cracks can be missed. Country and collection imbalance limits geographic comparisons. Local road performance was not independently measured. The map displays user-supplied coordinates for reports with predicted defects, so mapped locations need review as well.
+The evaluation covers RDD2022. There is no separate evaluation on Pakistani phone photos.
 
 ## Operating point and local latency
 
@@ -43,4 +41,4 @@ The frozen model scored 0.5025 mAP@0.50 and 0.2425 mAP@0.50–0.95 in the standa
 | Micro average | 5,585 | 0.583 | 0.478 | 0.525 | — | — |
 | Macro average | — | 0.584 | 0.472 | 0.520 | 0.500 | 0.241 |
 
-Potholes had the lowest recall, at 36.2%. The notebook shows an unmatched alligator-crack prediction around a circular pavement feature and a faint longitudinal crack the detector missed near an image edge. The examples illustrate why review of the original image matters.
+Potholes had the lowest recall, at 36.2%. The notebook shows an unmatched alligator-crack prediction around a circular pavement feature and a missed longitudinal crack near an image edge.

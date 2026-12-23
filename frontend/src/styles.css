@@ -90,8 +90,7 @@ h2 { font-size: 1.08rem; font-weight: 730; letter-spacing: -.018em; }
 }
 .main { display: flex; flex-direction: column; min-width: 0; padding: 48px clamp(19px, 4.1vw, 65px) 24px; }
 .main:focus { outline: none; }
-.content, .app-footer { width: 100%; max-width: 1380px; margin-inline: auto; }
-.app-footer { margin-top: auto; padding-top: 30px; color: var(--muted); font-size: .8rem; }
+.content { width: 100%; max-width: 1380px; margin-inline: auto; }
 .page-heading {
   display: flex;
   justify-content: space-between;

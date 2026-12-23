@@ -1,6 +1,6 @@
 # RoadDetection-D&M
 
-RoadDetection-D&M detects visible road damage in uploaded images and records the findings for review in a local React dashboard and interactive map. It is an academic project for supporting professional road inspections.
+RoadDetection-D&M detects visible road damage in uploaded images and displays saved results in a local React dashboard and map.
 
 | Class | Damage |
 | --- | --- |
@@ -21,7 +21,7 @@ The preparation pipeline audits image and VOC XML pairs, converts the four chall
 - [Training](notebooks/02_training.ipynb) fine-tunes COCO-pretrained YOLO11n and displays learning curves and validation examples.
 - [Evaluation](notebooks/03_evaluation.ipynb) freezes the operating threshold on validation data and scores the labeled test split.
 
-Copy the project into the Colab runtime, open the notebooks in order, and set `ROADDETECTION_REPO` in the notebook kernel to the copied project directory if the kernel starts elsewhere. For example, run `os.environ["ROADDETECTION_REPO"] = "/content/RoadDetection-D&M"` after `import os` in a setup cell. Start with a T4 runtime and check GPU availability with `nvidia-smi`. Allow space for the 13.3 GB archive, extracted files, prepared dataset, and one temporary country archive. From a terminal in the project root, install the audit dependencies and fetch the dataset before running the audit notebook.
+The notebooks use a Colab T4 runtime. Set `ROADDETECTION_REPO` to the project directory if the kernel starts elsewhere. Dataset preparation needs space for the 13.3 GB archive, extracted files, prepared dataset, and a temporary country archive. From the project root, install the dependencies and fetch the dataset.
 
 ```sh
 python -m pip install -r requirements-audit.txt -r requirements-train.txt
@@ -38,7 +38,7 @@ python -m ml.evaluate select --weights runs/yolo11n-baseline/weights/best.pt --o
 python -m ml.evaluate test --selection artifacts/yolo11n/model.json --output runs/yolo11n-test
 ```
 
-Back up the run directory and the prepared split together while training. Keep `weights/best.pt`, an optimizer-bearing `weights/last.pt` or `weights/epochN.pt`, and the matching `results.csv` and `run-inputs.json` from the same run snapshot. Restore those files in their original layout and set `--resume` to the unfinished checkpoint in `ml.train`. Ultralytics strips optimizer state from `last.pt` and `best.pt` at normal completion. The notebooks can also display artifacts from the CLI workflow.
+`ml.train --resume` requires an unfinished checkpoint with optimizer state, the matching run metadata, and the original prepared split.
 
 ## Local app
 
@@ -84,7 +84,3 @@ See the [architecture and API reference](docs/architecture.md) for data flow, st
 The local handoff includes the demo at `artifacts/demo/road-detection-demo.mp4`, its walkthrough and verification reports in `artifacts/demo`, and the held-out metrics and CPU benchmark JSON in `artifacts/release`. The demo uses illustrative GPS and was recorded with basemap tiles disabled.
 
 The project code and trained model are provided under the [GNU Affero General Public License v3.0](LICENSE). Example road frames in the notebooks and demo use images by Deeksha Arya and collaborators, with overlays added for annotation or model review. The dataset maintainers list [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for the images. [RDD2022 v1](https://doi.org/10.6084/m9.figshare.21431547.v1) · [Dataset maintainers](https://github.com/sekilab/RoadDamageDetector) · [Ultralytics licensing](https://www.ultralytics.com/license).
-
-## Limitations
-
-The model can mistake shadows, repairs, markings, and surface seams for damage. It can miss faint, narrow, wet, or partially obscured defects. Local road surfaces, camera angles and lighting can differ from the training dataset. Confidence scores express the detector's confidence and should be interpreted with the image and inspection context.
